@@ -9,17 +9,17 @@
       font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       background: #f9f9f9;
       color: #333;
-      font-size: 18px; /* 放大：新增基礎字體 */
+      font-size: 18px;
       line-height: 1.6;
       padding: 20px;
-      padding-bottom: 100px;
+      padding-bottom: 40px;
     }
     h1 { text-align: center; color: #222; margin-bottom: 20px; }
     .card {
       background: #fff;
       border-radius: 12px;
-      padding: 28px 32px; /* 放大：拉開內距 */
-      max-width: 900px; /* 放大：原本 700px 改為 900px */
+      padding: 28px 32px;
+      max-width: 900px;
       margin: 20px auto;
       box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
@@ -29,21 +29,24 @@
       gap: 20px;
       margin-bottom: 15px;
       background: #eee;
-      padding: 12px; /* 放大：原本 10px */
+      padding: 12px;
       border-radius: 8px;
-      font-size: 1.05em; /* 放大：新增 */
+      font-size: 1.05em;
+    }
+    .type-selector label {
+      white-space: nowrap;
     }
     .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
     #salary {
       flex-grow: 1;
-      padding: 12px 16px; /* 放大：原本 10px */
-      font-size: 18px; /* 放大：原本 16px */
+      padding: 12px 16px;
+      font-size: 18px;
       border: 1px solid #ccc;
       border-radius: 6px;
     }
     .input-group button {
-      padding: 12px 18px; /* 放大：原本 10px 16px */
-      font-size: 18px; /* 放大：原本 16px */
+      padding: 12px 18px;
+      font-size: 18px;
       color: #fff;
       border: none;
       cursor: pointer;
@@ -54,11 +57,11 @@
     .query-btn:hover { background: #666; }
     .reset-btn { background: #777; }
     .reset-btn:hover { background: #555; }
-    #output { margin-top: 20px; font-size: 18px; line-height: 1.6; } /* 放大：原本 16px */
+    #output { margin-top: 20px; font-size: 18px; line-height: 1.6; }
     .section { margin-bottom: 20px; }
     .section h4 {
       margin-bottom: 10px;
-      font-size: 20px; /* 放大：原本 18px */
+      font-size: 20px;
       color: #444;
       border-bottom: 1px solid #ddd;
       padding-bottom: 5px;
@@ -76,14 +79,17 @@
     }
     .description-box {
       background: #f5f5f5;
-      padding: 18px 20px; /* 放大：原本 15px */
+      padding: 18px 20px;
       border-left: 5px solid #333;
       margin-top: 20px;
-      font-size: 0.95em; /* 放大：原本 0.9em */
+      font-size: 0.95em;
     }
-    /* 新增：116年提醒框樣式 */
+    .description-box ul {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
     .notice-inline {
-      margin-top: 12px;
+      margin-top: 14px;
       padding: 12px 16px;
       background: #fffdf5;
       border: 1px solid #ece3c4;
@@ -104,57 +110,85 @@
       margin-right: 6px;
       vertical-align: baseline;
     }
-    /* 讓選擇區文字不亂斷行 */
-.type-selector label {
-  white-space: nowrap;
-}
-  /* 手機版專屬優化（螢幕寬度 600px 以下自動套用） */
-  @media (max-width: 600px) {
-    body {
-      padding: 12px 10px 30px;
-      font-size: 16px;
+    .site-footer {
+      margin-top: 30px;
+      text-align: center;
+      padding: 12px;
+      font-size: 12px;
+      color: #666;
+      border-top: 1px solid #ddd;
     }
-    h1 {
-      font-size: 22px;
-      margin-bottom: 14px;
+
+    /* 手機版專屬優化（螢幕寬度 600px 以下自動套用） */
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 10px 30px;
+        font-size: 16px;
+      }
+      h1 {
+        font-size: 22px;
+        margin-bottom: 14px;
+      }
+      .card {
+        padding: 16px;
+        margin: 10px auto;
+      }
+      .type-selector {
+        gap: 12px;
+        padding: 10px;
+        font-size: 15px;
+        flex-wrap: wrap;
+      }
+      .input-group {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      #salary {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+        padding: 10px 12px;
+      }
+      .input-group button {
+        flex: 1;
+        font-size: 16px;
+        padding: 10px;
+      }
+      #output {
+        font-size: 15px;
+      }
+      .section h4 {
+        font-size: 17px;
+      }
+      /* 項目名稱與金額改為上下排列，不再互相擠壓換行 */
+      .section ul li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 8px 0;
+        border-bottom: 1px dashed #eee;
+      }
+      .section ul li span:last-child {
+        align-self: flex-end;
+        font-weight: 600;
+        color: #1a2e4a;
+        white-space: nowrap;
+      }
+      .total {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      .total span:last-child {
+        align-self: flex-end;
+        white-space: nowrap;
+      }
+      .description-box {
+        padding: 12px 14px;
+        font-size: 14px;
+      }
     }
-    .card {
-      padding: 16px;
-      margin: 10px auto;
-    }
-    .type-selector {
-      gap: 12px;
-      padding: 10px;
-      font-size: 15px;
-      flex-wrap: wrap;
-    }
-    .input-group {
-      flex-wrap: wrap; /* 讓輸入框與按鈕自動換行 */
-      gap: 8px;
-    }
-    #salary {
-      width: 100%; /* 輸入框獨占一整排 */
-      box-sizing: border-box;
-      font-size: 16px;
-      padding: 10px 12px;
-    }
-    .input-group button {
-      flex: 1; /* 「查詢」與「清除」平分下一排 */
-      font-size: 16px;
-      padding: 10px;
-    }
-    #output {
-      font-size: 15px;
-    }
-    .section h4 {
-      font-size: 17px;
-    }
-    .description-box {
-      padding: 12px 14px;
-      font-size: 14px;
-    }
-  }
-</style>
+  </style>
 </head>
 <body>
   <h1>116年勞保健保就保勞退查詢</h1>
@@ -181,12 +215,18 @@
         <li><strong>就保上限：</strong>就業保險與勞保脫鉤，上限提高至 50,600 元，費率維持 1%。</li>
         <li><strong>職保上限：</strong>職業災害保險投保金額上限 72,800 元。</li>
         <li><strong>勞退提繳：</strong>上限鎖定 150,000 元，以 6% 計算（最高 9,000 元）。</li>
-        <div class="notice-inline">
-  <span class="notice-badge">116年提醒</span>
-  依《就業保險法》修法，116年起<strong>就保上限提高至 50,600 元</strong>（與勞保 45,800 元脫鉤），勞保普通事故費率調升至 12%。目前多數工具尚未拆分就保上限，本系統已先行納入；實際扣繳與逕調作業仍以勞保局正式公告與核定繳款單為準。
-</div>
       </ul>
+      <div class="notice-inline">
+        <span class="notice-badge">116年提醒</span>
+        依《就業保險法》修法，116年起<strong>就保上限提高至 50,600 元</strong>（與勞保 45,800 元脫鉤），勞保普通事故費率調升至 12%。目前多數工具尚未拆分就保上限，本系統已先行納入；實際扣繳與逕調作業仍以勞保局正式公告與核定繳款單為準。
+      </div>
     </div>
+  </div>
+
+  <div class="site-footer">
+    © 水山子研究室 <br>
+    使用人次：
+    <img src="https://hitwebcounter.com/counter/counter.php?page=21445897&style=0024&nbdigits=5&type=page&initCount=80" title="使用人次" alt="訪客計數器" style="vertical-align:middle; border:none;" />
   </div>
 
   <script>
@@ -213,28 +253,17 @@
         const grades = await response.json();
       
         const MIN_WAGE = 30900;
-        // 計算基準：全職下限 30,900，部分工時依實際薪資
         let baseLookup = isPartTime ? salary : Math.max(salary, MIN_WAGE);
 
-        // 1. 勞保 (普通事故 12%)：上限 45,800
         const labor = getLevel(Math.min(baseLookup, 45800), grades.labor);
-        
-        // 2. 就保 (1%)：上限 50,600 (2027年新制，與勞保脫鉤)
         const employment = getLevel(Math.min(baseLookup, 50600), grades.employment);
-
-        // 3. 職保：上限 72,800
         const job = getLevel(Math.min(baseLookup, 72800), grades.job);
-      
-        // 4. 健保：下限 30,900
         const healthLookup = Math.max(salary, MIN_WAGE);
         const health = getLevel(healthLookup, grades.health);
-      
-        // 5. 勞退 6%：上限 150,000 (修正原本未鎖上限的 Bug)
         const pensionObj = getLevel(Math.min(salary, 150000), grades.labor);
         const pensionBase = pensionObj.level; 
         const pensionFee = Math.round(pensionBase * 0.06);
 
-        // 計算加總
         const totalEmp = (labor.employee || 0) + (employment.employee || 0) + (health.employee || 0);
         const totalComp = (labor.company || 0) + (employment.company || 0) + (job.company || 0) + (health.company || 0) + pensionFee;
 
@@ -282,6 +311,5 @@
       document.getElementById("salary").focus(); 
     }
   </script>
-
 </body>
 </html>
