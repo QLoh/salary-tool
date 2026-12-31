@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>115年勞保健保勞退查詢 (2026最新版)</title>
+  <title>116年勞保健保就保勞退查詢 (2027最新版)</title>
   <style>
     body {
       font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
@@ -82,7 +82,7 @@
   </style>
 </head>
 <body>
-  <h1>115年勞保健保勞退查詢</h1>
+  <h1>116年勞保健保就保勞退查詢</h1>
 
   <div class="card">
     <div class="type-selector">
@@ -99,19 +99,20 @@
     <div id="output"></div>
 
     <div class="description-box">
-      <h4>2026年 (115年) 更新計算邏輯</h4>
+      <h4>2027年 (116年) 更新計算邏輯</h4>
       <ul>
-        <li><strong>勞退提繳：</strong>系統依據分級表自動歸級，並以 6% 計算。</li>
-        <li><strong>勞保上限：</strong>普通事故保險投保金額最高限制為 45,800 元。</li>
-        <li><strong>職保上限：</strong>職業災害保險投保金額最高限制為 72,800 元。</li>
-        <li><strong>投保下限：</strong>全職人員強制鎖定 29,500 元。</li>
+        <li><strong>投保下限：</strong>全職人員最低工資強制鎖定 30,900 元（刪除 30,300 級距）。</li>
+        <li><strong>勞保上限：</strong>普通事故保險投保金額上限 45,800 元，費率調升至 12%。</li>
+        <li><strong>就保上限：</strong>就業保險與勞保脫鉤，上限提高至 50,600 元，費率維持 1%。</li>
+        <li><strong>職保上限：</strong>職業災害保險投保金額上限 72,800 元。</li>
+        <li><strong>勞退提繳：</strong>上限鎖定 150,000 元，以 6% 計算（最高 9,000 元）。</li>
       </ul>
     </div>
   </div>
 
   <script>
     function getLevel(salary, list) {
-      if (!list) return { level: 0, employee: 0, company: 0 };
+      if (!list || list.length === 0) return { level: 0, employee: 0, company: 0 };
       for (let i = 0; i < list.length; i++) {
         if (salary <= list[i].level) return list[i];
       }
@@ -125,60 +126,67 @@
         return;
       }
       
-      const salary = parseInt(salaryInput);
+      const salary = parseInt(salaryInput, 10);
       const isPartTime = document.querySelector('input[name="empType"]:checked').value === 'part';
       
       try {
         const response = await fetch("grades.json");
         const grades = await response.json();
       
-        // 計算基準：全職下限 29500
-        let baseLookup = isPartTime ? salary : Math.max(salary, 29500);
+        const MIN_WAGE = 30900;
+        // 計算基準：全職下限 30,900，部分工時依實際薪資
+        let baseLookup = isPartTime ? salary : Math.max(salary, MIN_WAGE);
 
-        // 1. 勞保：上限 45,800
+        // 1. 勞保 (普通事故 12%)：上限 45,800
         const labor = getLevel(Math.min(baseLookup, 45800), grades.labor);
         
-        // 2. 職保：上限 72,800
+        // 2. 就保 (1%)：上限 50,600 (2027年新制，與勞保脫鉤)
+        const employment = getLevel(Math.min(baseLookup, 50600), grades.employment);
+
+        // 3. 職保：上限 72,800
         const job = getLevel(Math.min(baseLookup, 72800), grades.job);
       
-        // 3. 健保：下限 29500
-        const healthLookup = Math.max(salary, 29500);
+        // 4. 健保：下限 30,900
+        const healthLookup = Math.max(salary, MIN_WAGE);
         const health = getLevel(healthLookup, grades.health);
       
-        // 4. 勞退 6%
-        const pension_obj = getLevel(salary, grades.labor);
-        const pension_base = pension_obj.level; 
-        const pension_fee = Math.round(pension_base * 0.06);
+        // 5. 勞退 6%：上限 150,000 (修正原本未鎖上限的 Bug)
+        const pensionObj = getLevel(Math.min(salary, 150000), grades.labor);
+        const pensionBase = pensionObj.level; 
+        const pensionFee = Math.round(pensionBase * 0.06);
 
         // 計算加總
-        const totalEmp = labor.employee + (health.employee || 0);
-        const totalComp = labor.company + (job.company || 0) + (health.company || 0) + pension_fee;
+        const totalEmp = (labor.employee || 0) + (employment.employee || 0) + (health.employee || 0);
+        const totalComp = (labor.company || 0) + (employment.company || 0) + (job.company || 0) + (health.company || 0) + pensionFee;
 
         document.getElementById("output").innerHTML = `
           <div class="section">
-            <h4>115年 投保級距明細</h4>
+            <h4>116年 投保級距明細</h4>
             <ul>
-              <li><span>勞工保險等級：</span><span>${labor.level.toLocaleString()} 元</span></li>
-              <li><span>職災保險等級：</span><span>${job.level.toLocaleString()} 元</span></li>
+              <li><span>勞工保險等級 (上限45,800)：</span><span>${labor.level.toLocaleString()} 元</span></li>
+              <li><span>就業保險等級 (上限50,600)：</span><span>${employment.level.toLocaleString()} 元</span></li>
+              <li><span>職災保險等級 (上限72,800)：</span><span>${job.level.toLocaleString()} 元</span></li>
               <li><span>全民健保等級：</span><span>${health.level.toLocaleString()} 元</span></li>
-              <li><span>勞退提繳等級：</span><span>${pension_base.toLocaleString()} 元</span></li>
+              <li><span>勞退提繳等級 (上限150,000)：</span><span>${pensionBase.toLocaleString()} 元</span></li>
             </ul>
           </div>
           <div class="section">
             <h4>員工負擔額 (個人)</h4>
             <ul>
-              <li><span>勞工保險費：</span><span>${labor.employee.toLocaleString()} 元</span></li>
-              <li><span>全民健保費：</span><span>${(health.employee || 0).toLocaleString()} 元</span></li>
+              <li><span>勞工保險費 (12%)：</span><span>${(labor.employee || 0).toLocaleString()} 元</span></li>
+              <li><span>就業保險費 (1%)：</span><span>${(employment.employee || 0).toLocaleString()} 元</span></li>
+              <li><span>全民健保費 (5.17%)：</span><span>${(health.employee || 0).toLocaleString()} 元</span></li>
             </ul>
             <div class="total"><span>每月自薪資扣除額：</span><span>${totalEmp.toLocaleString()} 元</span></div>
           </div>
           <div class="section">
             <h4>雇主負擔額 (單位)</h4>
             <ul>
-              <li><span>勞工保險費：</span><span>${labor.company.toLocaleString()} 元</span></li>
+              <li><span>勞工保險費 (12%)：</span><span>${(labor.company || 0).toLocaleString()} 元</span></li>
+              <li><span>就業保險費 (1%)：</span><span>${(employment.company || 0).toLocaleString()} 元</span></li>
               <li><span>職災保險費：</span><span>${(job.company || 0).toLocaleString()} 元</span></li>
-              <li><span>全民健保費：</span><span>${(health.company || 0).toLocaleString()} 元</span></li>
-              <li><span>勞退 6% 提繳額：</span><span>${pension_fee.toLocaleString()} 元</span></li>
+              <li><span>全民健保費 (5.17%)：</span><span>${(health.company || 0).toLocaleString()} 元</span></li>
+              <li><span>勞退 6% 提繳額：</span><span>${pensionFee.toLocaleString()} 元</span></li>
             </ul>
             <div class="total"><span>雇主法定成本合計：</span><span>${totalComp.toLocaleString()} 元</span></div>
           </div>
