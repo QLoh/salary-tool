@@ -104,6 +104,56 @@
       margin-right: 6px;
       vertical-align: baseline;
     }
+    /* 讓選擇區文字不亂斷行 */
+.type-selector label {
+  white-space: nowrap;
+}
+  /* 手機版專屬優化（螢幕寬度 600px 以下自動套用） */
+  @media (max-width: 600px) {
+    body {
+      padding: 12px 10px 30px;
+      font-size: 16px;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+    .card {
+      padding: 16px;
+      margin: 10px auto;
+    }
+    .type-selector {
+      gap: 12px;
+      padding: 10px;
+      font-size: 15px;
+      flex-wrap: wrap;
+    }
+    .input-group {
+      flex-wrap: wrap; /* 讓輸入框與按鈕自動換行 */
+      gap: 8px;
+    }
+    #salary {
+      width: 100%; /* 輸入框獨占一整排 */
+      box-sizing: border-box;
+      font-size: 16px;
+      padding: 10px 12px;
+    }
+    .input-group button {
+      flex: 1; /* 「查詢」與「清除」平分下一排 */
+      font-size: 16px;
+      padding: 10px;
+    }
+    #output {
+      font-size: 15px;
+    }
+    .section h4 {
+      font-size: 17px;
+    }
+    .description-box {
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -233,10 +283,5 @@
     }
   </script>
 
-  <div style="position:fixed; bottom:0; left:0; width:100%; text-align:center; background:#f9f9f9; padding:8px; font-size:12px; color:#333; border-top:1px solid #ddd; z-index:1000;">
-    © 水山子研究室 <br>
-    使用人次：
-    <img src="https://hitwebcounter.com/counter/counter.php?page=21445897&style=0024&nbdigits=5&type=page&initCount=80" title="使用人次" alt="訪客計數器" style="vertical-align:middle; border:none;" />
-  </div>
 </body>
 </html>
